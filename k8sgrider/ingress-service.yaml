@@ -1,20 +1,25 @@
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-service
   annotations:
-    kubernetes.io/ingress.class: nginx
     nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
+  ingressClassName: nginx
   rules:
     - http:
         paths:
-          - path: /
-            backend:
-              serviceName: client-cluster-ip-service
-              servicePort: 3000
           - path: /api/
             backend:
-              serviceName: server-cluster-ip-service
-              servicePort: 5000
-              
+              service:
+                name: server-cluster-ip-service
+                port:
+                  number: 5000
+            pathType: Prefix
+          - path: /
+            backend:
+              service:
+                name: client-cluster-ip-service
+                port:
+                  number: 3000
+            pathType: Prefix
