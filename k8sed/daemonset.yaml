@@ -1,4 +1,4 @@
-apiVersion: extensions/v1beta1
+apiVersion: apps/v1
 kind: DaemonSet
 metadata:
   name: hello-daemonset
@@ -22,5 +22,5 @@ spec:
           protocol: TCP
         resources: {}
         terminationMessagePath: /dev/termination-log
-      serviceAccount: default
+      serviceAccountName: default
       terminationGracePeriodSeconds: 10
